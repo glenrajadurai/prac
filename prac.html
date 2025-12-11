@@ -1,0 +1,97 @@
+<html>
+    <head>
+        <title>Poll Here</title>
+        <h1>Polling and Survey System</h1>
+    </head>
+    <body>
+        <div class="qn">
+            <h3>1.Is Waste Mgmt proper in your area?</h3>
+            <button id="b11">Yes</button><br>
+            <button id="b12">No</button><br>
+            <button id="b13">Partially</button><br>
+            <button id="b14">Not Sure</button><br>
+        </div>
+        <div class="qn">
+            <h3>2.Do you dispose your waste properly?</h3>
+            <button id="b21">Yes</button><br>
+            <button id="b22">No</button><br>
+            <button id="b23">Partially</button><br>
+        </div>
+        <div class="qn">
+            <h3>3.Any other comments?</h3>
+            <form method="post" id="form">
+                <input type="text" id="comm" placeholder="Comments...">
+                <input type="submit" value="Submit" id="qnbtn">
+                </form>
+                <div id="comments"></div>
+        </div>
+    </body>
+
+    <style>
+        *{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: lightgreen;
+            margin: 2px;
+        };
+        .qn{
+            width: 100%;
+            border-radius: 4px;
+            padding: 3px;
+            background-color: wheat;height: 200px;
+        };
+        button{
+            background-color: azure;
+            color: blue;
+            padding: 0.75px;
+        };
+        input[type="text"]{
+            border:none;
+        };
+        input[type="submit"]{
+            background-color: green;
+            padding: 0.75px;
+        };
+
+    </style>
+
+    <script>
+        let b11=document.getElementById("b11");
+        let fb11=1;let b12=document.getElementById("b12");
+        let fb12=1;let b13=document.getElementById("b13");
+        let fb13=1;let b14=document.getElementById("b14");
+        let fb14=1;let b21=document.getElementById("b21");
+        let fb21=1;let b22=document.getElementById("b22");
+        let fb22=1;let b23=document.getElementById("b23");
+        let fb23=1;
+
+        b11.addEventListener("click",function(){
+            b11.innerText="Yes Polled: "+fb11++;
+        });
+        b12.addEventListener("click",function(){
+            b12.innerText="No Polled: "+fb12++;
+        });
+        b13.addEventListener("click",function(){
+            b13.innerText="Partially Polled: "+fb13++;
+        });
+        b14.addEventListener("click",function(){
+            b14.innerText="Not Sure Polled: "+fb14++;
+        });
+        b21.addEventListener("click",function(){
+            b21.innerText="Yes Polled: "+fb21++;
+        });
+        b22.addEventListener("click",function(){
+            b22.innerText="No Polled: "+fb22++;
+        });
+        b23.addEventListener("click",function(){
+            b23.innerText="Partially Polled: "+fb23++;
+        });
+ document.getElementById('form').addEventListener('submit', function(event) {
+  event.preventDefault(); 
+  const comm = document.getElementById('comm').value;
+  document.getElementById('comments').textContent += comm+';';
+});
+
+
+        
+    </script>
+</html>
